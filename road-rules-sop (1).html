@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road Rules SOP — Australian Practice, Indian Roads</title>
+<style>
+:root{
+  --asphalt:#14181E;
+  --asphalt-2:#1B212A;
+  --asphalt-3:#232B36;
+  --marking:#F2F4F1;
+  --marking-dim:#9AA4B0;
+  --amber:#FFC61A;
+  --red:#E0453A;
+  --green:#2FA36B;
+  --blue:#4A9BE0;
+  --rule:#2E3742;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--asphalt);
+  color:var(--marking);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:840px;margin:0 auto;padding:0 22px}
+
+/* ---- lane marking divider ---- */
+.lane{
+  height:6px;margin:0;border:0;
+  background:repeating-linear-gradient(90deg,
+    var(--marking) 0 44px, transparent 44px 88px);
+  opacity:.22;
+}
+.lane.solid{background:var(--amber);opacity:.5;height:3px}
+
+/* ---- header ---- */
+header{padding:64px 0 40px;position:relative;overflow:hidden}
+.eyebrow{
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--amber);font-weight:700;margin:0 0 18px;
+}
+h1{
+  font-size:clamp(30px,6.2vw,52px);line-height:1.04;margin:0 0 18px;
+  font-weight:800;letter-spacing:-.02em;
+}
+h1 span{color:var(--amber)}
+.standfirst{font-size:17px;color:var(--marking-dim);max-width:60ch;margin:0 0 26px}
+.meta{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;
+}
+.tag{
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+  padding:5px 11px;border:1px solid var(--rule);border-radius:2px;color:var(--marking-dim);
+}
+
+/* ---- scope box ---- */
+.scope{
+  background:var(--asphalt-2);border-left:3px solid var(--blue);
+  padding:20px 22px;margin:34px 0 0;border-radius:0 3px 3px 0;
+}
+.scope p{margin:0 0 10px;font-size:14.5px;color:var(--marking-dim)}
+.scope p:last-child{margin:0}
+.scope strong{color:var(--marking)}
+
+/* ---- contents ---- */
+nav.toc{padding:38px 0}
+nav.toc h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--marking-dim);margin:0 0 16px;font-weight:700}
+nav.toc ol{list-style:none;margin:0;padding:0;column-count:2;column-gap:30px}
+nav.toc li{margin:0 0 7px;break-inside:avoid}
+nav.toc a{color:var(--marking);text-decoration:none;font-size:14.5px;display:block;padding:2px 0}
+nav.toc a:hover{color:var(--amber)}
+nav.toc .n{color:var(--marking-dim);font-variant-numeric:tabular-nums;margin-right:9px;font-size:12px}
+@media(max-width:620px){nav.toc ol{column-count:1}}
+
+/* ---- sections ---- */
+section{padding:46px 0 10px;scroll-margin-top:20px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 8px}
+.sec-num{
+  font-size:12px;font-weight:800;color:var(--amber);
+  font-variant-numeric:tabular-nums;letter-spacing:.08em;
+}
+h2.sec-title{font-size:clamp(22px,4vw,30px);margin:0;font-weight:800;letter-spacing:-.015em;line-height:1.15}
+.sec-intro{color:var(--marking-dim);font-size:15.5px;margin:10px 0 26px;max-width:62ch}
+
+/* ---- rule card ---- */
+.rule{
+  display:grid;grid-template-columns:52px 1fr;gap:18px;
+  padding:20px 0;border-top:1px solid var(--rule);
+}
+.rule:first-of-type{border-top:1px solid var(--rule)}
+.rule-body h3{
+  font-size:16.5px;margin:0 0 7px;font-weight:700;line-height:1.35;
+}
+.rule-body p{margin:0 0 9px;font-size:15px;color:#C8D0D9}
+.rule-body p:last-child{margin:0}
+.why{
+  font-size:14px;color:var(--marking-dim);
+  border-left:2px solid var(--rule);padding-left:13px;margin-top:11px !important;
+}
+.why b{color:var(--marking-dim);text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;display:block;margin-bottom:3px}
+
+/* ---- india callout ---- */
+.ind{
+  margin-top:12px;padding:13px 15px;background:rgba(255,198,26,.07);
+  border:1px solid rgba(255,198,26,.25);border-radius:3px;
+}
+.ind b{
+  display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:5px;font-weight:800;
+}
+.ind p{margin:0;font-size:14px;color:#D6DDE4}
+.ind p+p{margin-top:7px}
+
+/* ---- sign plates (CSS drawn) ---- */
+.plate{width:52px;height:52px;position:relative;flex:0 0 auto}
+.sign{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:8px;font-weight:800;letter-spacing:.03em;text-align:center;line-height:1.05}
+.s-stop{background:var(--red);color:#fff;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);font-size:9px}
+.s-giveway{background:var(--marking);clip-path:polygon(50% 100%,0 4%,100% 4%)}
+.s-giveway span{color:var(--red);font-size:7px;margin-bottom:14px;font-weight:800}
+.s-warn{background:var(--amber);color:#14181E;clip-path:polygon(50% 2%,100% 98%,0 98%);font-size:15px}
+.s-warn span{margin-top:12px}
+.s-reg{background:var(--marking);border-radius:50%;border:6px solid var(--red);color:#14181E;font-size:9px}
+.s-info{background:var(--blue);color:#fff;border-radius:2px;font-size:9px}
+.s-dir{background:var(--green);color:#fff;border-radius:2px;font-size:9px}
+.s-num{background:var(--marking);border-radius:50%;border:5px solid var(--red);color:#14181E;font-size:13px;font-weight:800}
+
+/* ---- table ---- */
+.tbl{width:100%;border-collapse:collapse;margin:18px 0 6px;font-size:14px}
+.tbl th{
+  text-align:left;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--marking-dim);font-weight:800;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);
+}
+.tbl td{padding:11px 12px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top;color:#C8D0D9}
+.tbl td:last-child,.tbl th:last-child{padding-right:0}
+.tbl .amt{white-space:nowrap;color:var(--amber);font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:620px){.tbl{font-size:13px}.tbl td,.tbl th{padding-right:8px}}
+
+/* ---- ladder (signature element) ---- */
+.ladder{margin:26px 0 10px;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.rung{
+  display:grid;grid-template-columns:44px 1fr;align-items:center;gap:16px;
+  padding:15px 18px;border-bottom:1px solid var(--rule);background:var(--asphalt-2);
+}
+.rung:last-child{border-bottom:0}
+.rung:nth-child(odd){background:var(--asphalt-3)}
+.rung .pri{
+  font-size:19px;font-weight:800;color:var(--amber);text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.rung .txt strong{display:block;font-size:15px;margin-bottom:2px}
+.rung .txt span{font-size:13.5px;color:var(--marking-dim)}
+
+/* ---- checklist ---- */
+.check{list-style:none;margin:16px 0;padding:0}
+.check li{
+  padding:10px 0 10px 30px;position:relative;font-size:15px;
+  border-bottom:1px solid var(--rule);color:#C8D0D9;
+}
+.check li:last-child{border-bottom:0}
+.check li::before{
+  content:"";position:absolute;left:2px;top:17px;width:11px;height:11px;
+  border:2px solid var(--green);border-radius:1px;
+}
+.check.no li::before{border-color:var(--red)}
+
+/* ---- footer ---- */
+footer{padding:44px 0 60px;color:var(--marking-dim);font-size:13.5px}
+footer p{margin:0 0 10px;max-width:64ch}
+footer strong{color:var(--marking)}
+
+/* ---- print ---- */
+@media print{
+  body{background:#fff;color:#111}
+  .lane{opacity:.35}
+  .rule-body p,.tbl td,.check li{color:#333}
+  .ind{background:#fff8e1;border-color:#e0b000}
+  .rung{background:#f5f5f5 !important}
+  nav.toc{page-break-after:always}
+  section{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <p class="eyebrow">Standard operating procedure · Road use</p>
+  <h1>Give way, don't guess.<br><span>Road rules that travel</span> from Australian practice to Indian streets.</h1>
+  <p class="standfirst">Australia and India both drive on the left. That means almost every give-way, turning and lane rule transfers directly — the logic is identical, only the enforcement culture differs. This is that shared logic, written down, with the Indian legal position and metro-city realities marked where they diverge.</p>
+  <div class="meta">
+    <span class="tag">Left-hand traffic</span>
+    <span class="tag">MV Act 1988 / 2019</span>
+    <span class="tag">Metro-city notes</span>
+    <span class="tag">Share freely</span>
+  </div>
+
+  <div class="scope">
+    <p><strong>What this is.</strong> A working reference for drivers and riders, built from Australian licence-test scenarios and mapped onto Indian law and road conditions. Each rule states what to do, why the rule exists, and where India differs.</p>
+    <p><strong>What this is not.</strong> A substitute for your state RTO handbook or a legal ruling. Penalty amounts are the Central figures under the Motor Vehicles (Amendment) Act 2019 — states notify their own, and several charge less. Speed limits are set by state and municipal notification and always defer to the posted sign.</p>
+  </div>
+</header>
+</div>
+
+<hr class="lane">
+
+<div class="wrap">
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s1"><span class="n">01</span>How priority actually works</a></li>
+    <li><a href="#s2"><span class="n">02</span>Intersections</a></li>
+    <li><a href="#s3"><span class="n">03</span>Roundabouts</a></li>
+    <li><a href="#s4"><span class="n">04</span>Turning and lane choice</a></li>
+    <li><a href="#s5"><span class="n">05</span>Merging</a></li>
+    <li><a href="#s6"><span class="n">06</span>Signalling</a></li>
+    <li><a href="#s7"><span class="n">07</span>Road markings and lines</a></li>
+    <li><a href="#s8"><span class="n">08</span>Pedestrians and cyclists</a></li>
+    <li><a href="#s9"><span class="n">09</span>Motorcycles</a></li>
+    <li><a href="#s10"><span class="n">10</span>Buses and shared corridors</a></li>
+    <li><a href="#s11"><span class="n">11</span>Speed, gap and fatigue</a></li>
+    <li><a href="#s12"><span class="n">12</span>Overtaking</a></li>
+    <li><a href="#s13"><span class="n">13</span>Parking and stopping</a></li>
+    <li><a href="#s14"><span class="n">14</span>Level crossings</a></li>
+    <li><a href="#s15"><span class="n">15</span>Roadworks and traffic controllers</a></li>
+    <li><a href="#s16"><span class="n">16</span>Lights and visibility</a></li>
+    <li><a href="#s17"><span class="n">17</span>Breakdowns and emergency vehicles</a></li>
+    <li><a href="#s18"><span class="n">18</span>Licensing, demerits and impoundment</a></li>
+    <li><a href="#s19"><span class="n">19</span>Metro-city overlay</a></li>
+    <li><a href="#s20"><span class="n">20</span>Penalty reference</a></li>
+    <li><a href="#s21"><span class="n">21</span>One-page recap</a></li>
+  </ol>
+</nav>
+</div>
+
+<hr class="lane solid">
+
+<div class="wrap">
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">How priority actually works</h2></div>
+  <p class="sec-intro">Almost every "who goes first" question resolves through the same ladder. Work down it in order and stop at the first rule that applies — you rarely need the ones below.</p>
+
+  <div class="ladder">
+    <div class="rung"><div class="pri">1</div><div class="txt"><strong>Emergency vehicles with lights or siren</strong><span>Everything else waits. No exceptions, no judgement call.</span></div></div>
+    <div class="rung"><div class="pri">2</div><div class="txt"><strong>Signals and police or controller directions</strong><span>A person directing traffic overrides the signal. The signal overrides the sign.</span></div></div>
+    <div class="rung"><div class="pri">3</div><div class="txt"><strong>Signs — STOP, GIVE WAY</strong><span>If you face one and the other party doesn't, you yield.</span></div></div>
+    <div class="rung"><div class="pri">4</div><div class="txt"><strong>Road geometry</strong><span>Terminating road yields to the continuing road. Entering yields to established.</span></div></div>
+    <div class="rung"><div class="pri">5</div><div class="txt"><strong>Movement type</strong><span>Turning across a path yields to the traffic going straight through it.</span></div></div>
+    <div class="rung"><div class="pri">6</div><div class="txt"><strong>Give way to the right</strong><span>Only when nothing above has settled it — an uncontrolled, equal intersection.</span></div></div>
+  </div>
+
+  <div class="ind">
+    <b>India</b>
+    <p>The ladder is the same, but rung 6 is where Indian practice most often breaks down. At the thousands of unsignalised, unmarked junctions in Indian cities, priority is negotiated by nose-position and horn rather than by rule. Treat every such junction as a give-way even when you technically hold priority — being right does not stop a collision.</p>
+  </div>
+</section>
+
+<hr class="lane">
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Intersections</h2></div>
+  <p class="sec-intro">Four recurring shapes cover nearly everything: the all-way stop, the T-junction, the turn across oncoming traffic, and the uncontrolled crossroad.</p>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-stop">STOP</div></div>
+    <div class="rule-body">
+      <h3>All approaches controlled — nobody has right of way</h3>
+      <p>Where every arm faces a STOP or GIVE WAY sign, no vehicle holds automatic priority. Each driver stops, then yields to whoever arrived first. If two arrive together, the one on the left yields to the one on the right.</p>
+      <p class="why"><b>Why</b>Priority has to be earned by arriving first, not claimed by position. The rule exists to force a full stop and a deliberate look, rather than a rolling assumption.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-warn"><span>▲</span></div></div>
+    <div class="rule-body">
+      <h3>T-junction — the terminating road always yields</h3>
+      <p>If your road ends at the intersection, you give way to everything on the road that continues through, regardless of which direction it comes from or what it is doing. A vehicle turning across your exit still has priority over you.</p>
+      <p class="why"><b>Why</b>Through-traffic is the higher-volume, higher-speed stream. Forcing the stem to yield keeps the main road flowing and removes ambiguity when the two conflict.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>Same rule, but Indian T-junctions are frequently unsigned. Assume you are the terminating road unless a clear priority marking or signal says otherwise. Two-wheelers emerging from side lanes without slowing are the dominant collision pattern in metros.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-giveway"><span>GIVE<br>WAY</span></div></div>
+    <div class="rule-body">
+      <h3>Turning right yields to oncoming traffic going straight</h3>
+      <p>When you turn right you cross the oncoming lane. Anything coming the other way and continuing straight — or turning left, which keeps to its own side — has priority. You wait for a genuine gap.</p>
+      <p>When both vehicles are turning right toward each other, neither crosses the other's path, so both can proceed together, passing right-side to right-side.</p>
+      <p class="why"><b>Why</b>The vehicle that changes direction is the one introducing the conflict, so it carries the obligation to resolve it.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>Identical in law. In practice, right-turning vehicles in Indian metros routinely occupy the intersection box waiting for a gap and block the through-stream. Do not enter the intersection until you can complete the turn — this is the single largest source of gridlock at Indian signals.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-reg">NO</div></div>
+    <div class="rule-body">
+      <h3>Never enter a junction you cannot clear</h3>
+      <p>If traffic beyond the intersection is stationary, wait behind the line even on a green signal. The same applies at yellow box markings and level crossings.</p>
+      <p class="why"><b>Why</b>A vehicle stranded in the box converts one blocked direction into four. This is the mechanism by which a single hesitation becomes a twenty-minute jam.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>Yellow box junctions are marked in most metros and enforced by camera in Delhi, Mumbai, Bengaluru and Hyderabad. Blocking one is booked as obstruction under the state traffic rules.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="lane">
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Roundabouts</h2></div>
+  <p class="sec-intro">One priority rule and one signalling pattern. Both are frequently got wrong, and the signalling half is mandatory, not courtesy.</p>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-giveway"><span>GIVE<br>WAY</span></div></div>
+    <div class="rule-body">
+      <h3>Give way to everything already circulating</h3>
+      <p>Traffic inside the roundabout has priority over traffic entering. Once you are in, you hold priority over everyone still waiting at an entry line. Where two vehicles wait at separate entries, neither outranks the other — whoever's gap opens first goes.</p>
+      <p class="why"><b>Why</b>Priority-to-circulating is what makes a roundabout drain. Priority-to-entering causes the ring to fill and lock, which is why older rotaries built on that principle were converted.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>IRC guidance aligns with give-way-to-circulating, and this is the legal position. Older Indian rotaries were designed for the opposite convention and many drivers still enter expecting priority. Approach every Indian rotary assuming the entering vehicle will not yield, and hold your own line predictably rather than braking sharply inside the ring.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-info">SIG</div></div>
+    <div class="rule-body">
+      <h3>Indicating is mandatory, not optional</h3>
+      <p><strong>Turning left (first exit):</strong> left indicator on approach, hold it until you leave.</p>
+      <p><strong>Going straight through:</strong> no indicator on approach. Signal left after you pass the exit before yours.</p>
+      <p><strong>Turning right, or any exit past straight-ahead:</strong> right indicator on approach and through the ring, then switch to left after passing the exit before yours.</p>
+      <p class="why"><b>Why</b>The left signal before your exit is the only warning the driver waiting at that entry gets. Without it they must assume you are continuing round, and the roundabout loses most of its capacity.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="lane">
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Turning and lane choice</h2></div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-reg">L</div></div>
+    <div class="rule-body">
+      <h3>Turn from the lane nearest the direction you're going</h3>
+      <p>Left turns from the left-most lane. Right turns from the right-most lane available to your direction. Road markings override this — a painted turn arrow in another lane means that lane is the one to use.</p>
+      <p class="why"><b>Why</b>Turning from the wrong lane sweeps across vehicles beside you who have no reason to expect it.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-dir">KEEP<br>LEFT</div></div>
+    <div class="rule-body">
+      <h3>Keep left unless you have a reason not to</h3>
+      <p>On multi-lane roads signed 90 km/h or above, or anywhere a KEEP LEFT UNLESS OVERTAKING sign applies, stay in the left lane. The permitted reasons to be in the right lane are: overtaking, avoiding an obstruction, congested traffic, turning right or making a U-turn, or where the right lane is marked for your direction.</p>
+      <p>Obeying the speed limit is not by itself a reason to occupy the right lane.</p>
+      <p class="why"><b>Why</b>A right-lane camper forces overtaking on the left, which is the manoeuvre other drivers are least prepared for.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>Lane discipline on Indian expressways carries the same logic and is increasingly enforced on the Yamuna, Mumbai–Pune and Delhi–Meerut corridors. In city traffic, formal lane discipline largely does not exist — compensate by holding a steady line and checking mirrors before any lateral movement, however small.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="lane">
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Merging</h2></div>
+  <p class="sec-intro">Two different rules apply depending on one detail: whether lane markings are present.</p>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-warn"><span>▲</span></div></div>
+    <div class="rule-body">
+      <h3>Lane ends, markings present — you yield to everyone</h3>
+      <p>If your lane ends and you must cross a line into another lane, you give way to <em>all</em> vehicles already in that lane. It doesn't matter whose front is ahead.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-warn"><span>▲</span></div></div>
+    <div class="rule-body">
+      <h3>No markings — the vehicle behind gives way</h3>
+      <p>Where lanes merge with no line to cross, the driver whose front bumper is behind gives way. This is the zip merge.</p>
+      <p class="why"><b>Why</b>Two different situations need two different tests. With a line, the marked lane has established priority; without one, the only fair test is physical position.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>Toll plaza approaches, flyover ramps and BRT terminations are the common Indian merge points. Signal early and commit — hesitation mid-merge is more dangerous here than a slightly assertive entry, because the vehicle behind you is often a two-wheeler already alongside your blind spot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="lane">
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">Signalling</h2></div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-info">5s</div></div>
+    <div class="rule-body">
+      <h3>Timing: five seconds from a kerb, sufficient warning otherwise</h3>
+      <p>Moving off from a parked position or the kerb requires at least five seconds of signal. For a lane change or turn there is no fixed count — the requirement is enough warning for others to react, which in dense traffic means earlier, not later.</p>
+      <p>Signal when turning, changing lanes, moving off, entering a roundabout per the pattern above, and leaving a roundabout. Do not signal when simply continuing straight.</p>
+      <p class="why"><b>Why</b>An indicator is a statement of intent to people who cannot see your steering. Late signalling gives information after it stops being useful.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>Indicator use is legally required and culturally patchy. Two habits worth breaking: using the right indicator to mean "overtake me" and leaving an indicator running after the manoeuvre. Both actively mislead. Where a horn is genuinely needed for a blind curve, a short tap is the intended use — not a substitute for signalling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="lane">
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">Road markings and lines</h2></div>
+  <p class="sec-intro">Lines are instructions, not decoration. Each type carries a different rule about whether — and why — you may cross it.</p>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-info">EDGE</div></div>
+    <div class="rule-body">
+      <h3>Continuous white edge line — five reasons to cross it</h3>
+      <p>The edge line marks the boundary of the trafficable carriageway. You may drive on or over it only to:</p>
+      <ul class="check">
+        <li>Stop or park where parking is permitted</li>
+        <li>Enter or leave the road</li>
+        <li>Overtake a vehicle that is turning right or making a U-turn</li>
+        <li>Avoid an obstruction</li>
+        <li>Drive a slow-moving vehicle so faster traffic can pass</li>
+      </ul>
+      <p>Being in a hurry, or wanting to skip a queue, is not on the list. Each exception is for the minimum distance needed.</p>
+      <p class="why"><b>Why</b>The shoulder is where broken-down vehicles, cyclists and pedestrians end up. Treating it as an extra lane removes the only refuge on the road.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-reg">NO</div></div>
+    <div class="rule-body">
+      <h3>Continuous centre lines</h3>
+      <p>A single continuous line, or double continuous lines, must not be crossed to overtake. You may cross to enter or leave the road, to avoid an obstruction, or to give a cyclist the required passing clearance where it is safe and you have a clear view.</p>
+      <p>Where one line is broken and one continuous, the rule follows the line nearest you: broken on your side means you may cross; continuous on your side means you may not.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-warn"><span>▲</span></div></div>
+    <div class="rule-body">
+      <h3>Double yellow lines mean a tram lane</h3>
+      <p>Two continuous yellow lines mark a lane reserved for trams. You may cross them only when it is necessary to avoid an obstruction, for the minimum distance, giving way to any tram.</p>
+      <p>A tram having passed, or a tram having stopped, does not open the lane. It is reserved whether or not a tram is present. U-turns across it are not permitted.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>Kolkata operates India's only tram network, with shared-carriageway running on several corridors. The equivalent restriction in most Indian metros is the dedicated bus lane — Ahmedabad's Janmarg, Pune, Bhopal and Indore BRT corridors, and Bengaluru's Outer Ring Road priority lane. Entering one in a private vehicle is a bookable offence and increasingly camera-enforced.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-reg">NO</div></div>
+    <div class="rule-body">
+      <h3>Yellow edge lines, KEEP CLEAR and yellow boxes</h3>
+      <p>A continuous yellow edge line means no stopping at any time. KEEP CLEAR markings and yellow cross-hatched boxes must not be stopped on for any duration — they exist to hold open an access, an intersection or an emergency exit.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="lane">
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">Pedestrians and cyclists</h2></div>
+  <p class="sec-intro">The road users with no metal around them. Most of the rules here transfer one obligation onto you because the consequence of getting it wrong is not shared equally.</p>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-warn"><span>▲</span></div></div>
+    <div class="rule-body">
+      <h3>Turning vehicles yield to pedestrians crossing the road being entered</h3>
+      <p>Whether you turn left or right, any pedestrian already crossing — or stepping onto — the road you are turning into has priority. This applies with or without a marked crossing, and with or without a give-way sign on your approach.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-stop">STOP</div></div>
+    <div class="rule-body">
+      <h3>At a pedestrian crossing, stop — don't creep</h3>
+      <p>If someone is on or entering the crossing, come to a complete stop before the line and stay stopped until they are clear of your path. Rolling slowly toward them is not compliance.</p>
+      <p class="why"><b>Why</b>A pedestrian judges whether it is safe to keep walking from whether your vehicle is actually stationary. A creeping car reads as a car that has not seen them.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>Pedestrian priority at zebra crossings is law but among the least observed rules in the country. Crossings near metro stations, schools and markets carry high foot volumes with weak signal compliance. Assume pedestrians will cross mid-block and against signals, particularly at central-verge gaps.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-num">1m</div></div>
+    <div class="rule-body">
+      <h3>Minimum passing distance for a cyclist</h3>
+      <p><strong>1 metre</strong> where the speed limit is 60 km/h or less. <strong>1.5 metres</strong> where it is above 60 km/h. Measured from the widest point of your vehicle to the widest point of the bicycle.</p>
+      <p>To give that clearance you are permitted to cross a centre line, straddle lane lines, or drive on a painted island — provided you have a clear view of approaching traffic and it is safe. If you cannot achieve the distance, you wait.</p>
+      <p class="why"><b>Why</b>Air displacement from a vehicle passing close at speed is enough to destabilise a rider. The distance is the gap the cyclist needs to survive a wobble, not the gap you need to fit through.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>No equivalent minimum passing distance is codified in most Indian states. Apply the same 1 m / 1.5 m standard as a personal rule — cyclists on Indian arterials are frequently unlit, carrying loads, and riding on surfaces that force sudden lateral movement.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-info">1.5m</div></div>
+    <div class="rule-body">
+      <h3>Two riders abreast is legal</h3>
+      <p>Two cyclists may ride side by side on the road provided they are no more than 1.5 m apart. A third rider may not join the row, but may ride behind either of them.</p>
+      <p>You still owe them the full passing distance — which usually means changing lanes rather than squeezing past.</p>
+      <p class="why"><b>Why</b>A pair riding abreast is shorter than the same pair in single file, so it takes less time to overtake and is more visible. The rule is counterintuitive but reduces exposure.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-dir">50m</div></div>
+    <div class="rule-body">
+      <h3>Bicycle lanes: 50 metres, and only for these reasons</h3>
+      <p>You may drive in a bicycle lane for a maximum of 50 m, and only to enter or leave the road, park, drop off or pick up a passenger, or turn. You give way to any cyclist already in the lane.</p>
+      <p><strong>Overtaking is not a permitted reason.</strong> Neither is bypassing a queue.</p>
+      <p>When your turn crosses a bicycle lane — such as turning left across a lane on your near side — you give way to the rider in it, even where you are both turning the same direction.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-reg">BOX</div></div>
+    <div class="rule-body">
+      <h3>Bicycle storage areas at signals</h3>
+      <p>The green box ahead of the stop line at some signalised intersections is a bicycle storage area. Motor vehicles must stop behind it, at the rear stop line — never inside it, even to get a better turning angle.</p>
+      <p class="why"><b>Why</b>It puts riders ahead of the queue where drivers can see them and lets them start clear of turning traffic. A car in the box defeats both purposes and puts the rider back in the blind spot.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-warn"><span>▲</span></div></div>
+    <div class="rule-body">
+      <h3>Animals on the road</h3>
+      <p>Horse riders are road users bound by the same rules as drivers — they do not have blanket priority. But if an animal is agitated or out of control, pull over, switch the engine off, and wait until restarting will not startle it. Do not use hazard lights or get out; flashing light and movement make it worse.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>Cattle, stray dogs and working animals on the carriageway are routine, including on national highways at night. Slow, hold your line, no horn, no headlight flash. Sudden noise moves an animal unpredictably — often into your path rather than away from it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="lane">
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">Motorcycles</h2></div>
+  <p class="sec-intro">A motorcycle is entitled to a full lane and is licensed separately from a car. Both facts are commonly got wrong, in opposite directions.</p>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-info">30</div></div>
+    <div class="rule-body">
+      <h3>Lane filtering is legal — within limits</h3>
+      <p>Riding between stopped or slow-moving lines of traffic is permitted at up to <strong>30 km/h</strong>, for fully licensed riders, where it is safe to do so.</p>
+      <p>It is <em>not</em> permitted:</p>
+      <ul class="check no">
+        <li>For learner or provisional riders</li>
+        <li>In a school zone during its operating hours</li>
+        <li>Between a vehicle and the kerb or a parked line of cars</li>
+        <li>Alongside a heavy or long vehicle</li>
+      </ul>
+      <p><strong>Lane splitting</strong> — passing between vehicles travelling at higher speed — is a different manoeuvre and is not permitted.</p>
+      <p class="why"><b>Why</b>At filtering speed a rider can stop within the gap they can see. The speed cap is what separates a legal manoeuvre from an unsurvivable one.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>Filtering is universal in Indian traffic but is not codified as a permitted manoeuvre with a speed cap — riders simply do it, at whatever speed the gap allows. As a driver, expect a two-wheeler on both sides of you at every signal and check the mirror before any lateral movement. As a rider, the 30 km/h ceiling is worth adopting voluntarily: it is the speed at which a door opening or a lane change is still recoverable.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-warn"><span>▲</span></div></div>
+    <div class="rule-body">
+      <h3>Overtake a motorcycle exactly as you would a car</h3>
+      <p>A motorcycle is entitled to the full width of its lane. Move completely into the adjacent lane to pass — do not share the lane alongside it.</p>
+      <p>This is different from the bicycle rule, which specifies a measured minimum clearance. For a motorcycle the standard is a full lane change, the same as for any other motor vehicle.</p>
+      <p class="why"><b>Why</b>A rider uses the whole lane to position for surface hazards, sightlines and escape routes. Sharing the lane removes all three at once.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-reg">NO</div></div>
+    <div class="rule-body">
+      <h3>A car licence does not authorise a motorcycle</h3>
+      <p>Motorcycle riding requires its own licence class — separate learner permit, training and testing. Holding a car licence of any class, including a full one, does not permit you to ride.</p>
+      <p>Riding without it is unlicensed riding, which carries its own penalty and is grounds for vehicle impoundment.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>Same principle: licence classes are endorsed separately under the Motor Vehicles Act, and MCWG (motorcycle with gear) is distinct from LMV. Helmets are mandatory for rider and pillion, ISI-marked with the strap fastened — a helmet carried on the arm counts as no helmet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="lane">
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="sec-head"><span class="sec-num">10</span><h2 class="sec-title">Buses and shared corridors</h2></div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-giveway"><span>GIVE<br>WAY</span></div></div>
+    <div class="rule-body">
+      <h3>Give way to a bus leaving a stop</h3>
+      <p>In a zone of 70 km/h or less, you must give way to a bus that is signalling to pull out from a bus stop. The obligation applies while it is re-entering traffic.</p>
+      <p>A bus that has just pulled <em>into</em> a stop carries no give-way obligation — but see below.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-warn"><span>▲</span></div></div>
+    <div class="rule-body">
+      <h3>Two hazards when passing a stopped bus</h3>
+      <p><strong>The bus may pull away.</strong> It will indicate, but the gap between the indicator coming on and the bus moving can be short.</p>
+      <p><strong>Passengers step out where you cannot see them.</strong> People who have just alighted cross in front of and behind the bus, and the bus itself blocks your sightline until they are already in your lane.</p>
+      <p>Neither a schedule nor a route confers priority — buses obey the same give-way rules as everyone else. What they get is your caution, because of what they conceal.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>Indian city buses frequently halt short of the marked bay or in the second lane, and passengers board and alight into live traffic. Treat any stopped bus as a blind pedestrian crossing. On BRT corridors, the station is in the median — passengers cross the general lanes to reach it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="lane">
+
+<!-- ============ 11 ============ -->
+<section id="s11">
+  <div class="sec-head"><span class="sec-num">11</span><h2 class="sec-title">Speed, gap and fatigue</h2></div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-num">60</div></div>
+    <div class="rule-body">
+      <h3>The posted limit is a ceiling, never a target</h3>
+      <p>There is no situation in which exceeding the limit is permitted — including overtaking. If you cannot complete a pass while staying at or under the limit, you do not attempt the pass.</p>
+      <p>Roadworks limits are legally enforceable whether or not any worker is visible, and apply until an END ROADWORK sign. Temporary limits exist for the surface and the layout, not only for the people.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>Maximum speeds are notified under the Motor Vehicles Rules and vary by vehicle class, road type and state. As a general frame for cars: expressways up to 120 km/h, divided national highways up to 100, urban roads commonly 50–70 — but municipal notifications override, and Delhi, Mumbai and Bengaluru all post lower limits on many arterial roads. The sign in front of you always wins.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-info">2s</div></div>
+    <div class="rule-body">
+      <h3>Two seconds minimum; four or more when conditions are poor</h3>
+      <p>Pick a fixed object ahead. When the vehicle in front passes it, you should not reach it before counting two seconds. Double it in rain, fog, at night, on a loose surface, or when following a heavy vehicle whose braking and sightlines differ from yours.</p>
+      <p class="why"><b>Why</b>Two seconds is roughly reaction time plus a margin. It is not a stopping distance — it is the time you need before you even begin to brake.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>The gap you leave will be filled by a two-wheeler or an auto. Leave it anyway, and re-establish it rather than closing up. Rear-end collisions in dense metro traffic are almost entirely a following-distance failure.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-info">2h</div></div>
+    <div class="rule-body">
+      <h3>Break every two hours on a long drive</h3>
+      <p>Stop for at least fifteen minutes every two hours. Get out of the vehicle and move. Fatigue degrades reaction time and hazard perception before you notice any drowsiness.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="lane">
+
+<!-- ============ 12 ============ -->
+<section id="s12">
+  <div class="sec-head"><span class="sec-num">12</span><h2 class="sec-title">Overtaking</h2></div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-reg">NO</div></div>
+    <div class="rule-body">
+      <h3>Before you commit</h3>
+      <ul class="check">
+        <li>Check ahead for oncoming traffic and clear sight distance — no crest, no bend</li>
+        <li>Check mirrors and the blind spot behind and beside you</li>
+        <li>Signal in advance, not as you move</li>
+        <li>Confirm you can complete the pass within the speed limit</li>
+        <li>Return left only when the overtaken vehicle is fully visible in your mirror</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-warn"><span>▲</span></div></div>
+    <div class="rule-body">
+      <h3>When you are the one being overtaken</h3>
+      <p>Maintain your speed and your position. Increasing speed while another vehicle is passing you is prohibited, and slowing suddenly is equally unhelpful — the other driver has already calculated the manoeuvre from your current speed.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-warn"><span>▲</span></div></div>
+    <div class="rule-body">
+      <h3>Long vehicles that swing wide</h3>
+      <p>A DO NOT OVERTAKE TURNING VEHICLE sign on the rear of a long vehicle means exactly that — but only while it is indicating a turn. At other times normal overtaking rules apply. A long vehicle turning left may first swing right, and the gap that opens on its left is a trap, not an invitation.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>Multi-axle trucks and buses on Indian roads swing equally wide with no equivalent warning plate. Never occupy the space between a long vehicle and the kerb when it is indicating. Overtaking on the left is prohibited except where the vehicle ahead is turning right or lanes are marked for it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="lane">
+
+<!-- ============ 13 ============ -->
+<section id="s13">
+  <div class="sec-head"><span class="sec-num">13</span><h2 class="sec-title">Parking and stopping</h2></div>
+  <p class="sec-intro">Most parking offences are distance offences. These clearances are the ones that recur.</p>
+
+  <table class="tbl">
+    <tr><th>Situation</th><th>Rule</th></tr>
+    <tr><td>Side of road</td><td>Park on the left, facing the direction of traffic flow for that side</td></tr>
+    <tr><td>Marked bays</td><td>Wholly within one bay — more than one only if the vehicle physically cannot fit</td></tr>
+    <tr><td>Driveway or footpath crossing</td><td>No parking, not even partially blocking</td></tr>
+    <tr><td>Fire hydrant</td><td>Minimum 3 m clear</td></tr>
+    <tr><td>Pedestrian crossing</td><td>20 m before, 10 m after</td></tr>
+    <tr><td>Traffic signals or intersection</td><td>20 m before, 10 m after</td></tr>
+    <tr><td>Bus stop</td><td>20 m before, 10 m after</td></tr>
+    <tr><td>NO PARKING sign</td><td>May stop up to 2 minutes to set down or pick up, staying within 3 m of the vehicle</td></tr>
+    <tr><td>NO STOPPING / yellow line / KEEP CLEAR</td><td>No stopping at all, for any duration</td></tr>
+    <tr><td>Loading, taxi, mail zones</td><td>Reserved for that class during the hours on the plate; check the day range and the arrow direction</td></tr>
+    <tr><td>Angle or centre-of-road parking</td><td>Only where a sign or marking specifically permits it — parallel is the default</td></tr>
+  </table>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-info">SEC</div></div>
+    <div class="rule-body">
+      <h3>Securing the vehicle when you walk away</h3>
+      <p>If you move more than 3 m from the vehicle: engine off, parking brake applied, key removed, windows open no more than 2 cm, doors locked if nobody remains inside.</p>
+    </div>
+  </div>
+
+  <div class="ind">
+    <b>India</b>
+    <p>Distance clearances are broadly comparable and set in state rules, but the enforced constraint in metros is usually the parking zone system rather than the measurement. Delhi, Mumbai, Bengaluru and Chennai operate paid-parking zones with towing on arterial roads; Mumbai additionally enforces no-parking within 500 m of certain public parking lots. A vehicle towed is generally recoverable only on payment of the towing charge plus the fine.</p>
+    <p>Parking against the direction of traffic — extremely common in Indian residential streets — is an offence on both counts: you crossed the centre line to arrive and will cross it again to leave.</p>
+  </div>
+</section>
+
+<hr class="lane">
+
+<!-- ============ 14 ============ -->
+<section id="s14">
+  <div class="sec-head"><span class="sec-num">14</span><h2 class="sec-title">Level crossings</h2></div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-stop">STOP</div></div>
+    <div class="rule-body">
+      <h3>Flashing red lights mean stop — whatever the gates are doing</h3>
+      <p>The lights are the authoritative signal. If they are flashing, you stop, even if the boom gates are raised or partly raised. Gates can fail; a second train can be following the first.</p>
+      <p>Proceed only when the gates are fully up <em>and</em> the lights have stopped flashing. Both conditions, not either.</p>
+      <p class="why"><b>Why</b>The interval between two trains on adjacent tracks is the single most common fatal-crossing scenario. The lights stay on precisely because the danger has not passed.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-reg">NO</div></div>
+    <div class="rule-body">
+      <h3>Never enter without a clear exit</h3>
+      <p>If traffic beyond the crossing is stationary, wait behind it. A vehicle stopped on the tracks has no useful options.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>India still has a large number of unmanned and manned level crossings, many without lights. At an unmanned crossing the obligation is entirely yours: stop, look both ways, listen, and cross only when certain. Do not follow the vehicle in front across without making your own check.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="lane">
+
+<!-- ============ 15 ============ -->
+<section id="s15">
+  <div class="sec-head"><span class="sec-num">15</span><h2 class="sec-title">Roadworks and traffic controllers</h2></div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-warn"><span>▲</span></div></div>
+    <div class="rule-body">
+      <h3>A person directing traffic outranks every sign and signal</h3>
+      <p>Obey a traffic controller's directions. When they hold a stop sign and point to the ground, that point is where they want you to stop. Stay stopped until they signal you forward.</p>
+      <p>PREPARE TO STOP is a warning to begin slowing immediately — not an instruction to wait until you see someone. Loose-stone warnings mean reduce speed to avoid throwing debris at other vehicles and workers.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>Traffic police hand signals carry the same authority under the Motor Vehicles Act and override signals. Roadwork zones on Indian urban arterials are frequently poorly delineated at night — treat any cone, barrel or parked works vehicle as the start of a reduced-speed zone whether or not a limit is posted.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="lane">
+
+<!-- ============ 16 ============ -->
+<section id="s16">
+  <div class="sec-head"><span class="sec-num">16</span><h2 class="sec-title">Lights and visibility</h2></div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-info">☾</div></div>
+    <div class="rule-body">
+      <h3>When headlights are required</h3>
+      <p>At night, in low light such as dusk and dawn, and in any hazardous weather that reduces visibility — rain, fog, smoke, dust.</p>
+      <p><strong>High beam:</strong> not within 200 m of a vehicle you are following or one approaching you. In fog, high beam reflects off the water droplets and reduces your own visibility.</p>
+      <p><strong>Fog lights:</strong> permitted in fog or comparable conditions, switched off once visibility improves.</p>
+      <p><strong>Hazard lights:</strong> for a stationary hazard or a vehicle in trouble — not a licence to park, and not a substitute for indicators.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>High-beam misuse is the dominant night-driving hazard on Indian highways. Dip early for oncoming traffic; if dazzled, look to the left edge line rather than into the oncoming beam and slow down. Driving without functioning tail lights or with unauthorised auxiliary lamps is an offence and a common cause of rear-end collisions on unlit stretches.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="lane">
+
+<!-- ============ 17 ============ -->
+<section id="s17">
+  <div class="sec-head"><span class="sec-num">17</span><h2 class="sec-title">Breakdowns and emergency vehicles</h2></div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-warn"><span>▲</span></div></div>
+    <div class="rule-body">
+      <h3>Tyre failure or breakdown at speed</h3>
+      <ul class="check">
+        <li>Hazard lights on to warn following traffic</li>
+        <li>Ease off the accelerator — do not brake hard or steer sharply</li>
+        <li>Move left progressively, giving way to traffic in the lanes you cross</li>
+        <li>Leave the carriageway entirely, or take the next exit if you can reach it</li>
+        <li>Occupants out and behind the barrier, not sitting in the vehicle</li>
+        <li>Call roadside assistance rather than attempting a repair beside live traffic</li>
+      </ul>
+      <p class="why"><b>Why</b>A shoulder on a high-speed road is within a metre of traffic. Changing a wheel there is more dangerous than the flat tyre.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-reg">SOS</div></div>
+    <div class="rule-body">
+      <h3>Emergency vehicles</h3>
+      <p>An ambulance, fire appliance or police vehicle with lights or siren active takes priority over everything, including your green signal. Move left, slow, and stop if needed to create a path — but do not brake suddenly or mount a footpath.</p>
+      <p><strong>If it is approaching from behind:</strong> move out of its path as soon as it is safe — normally to the left. Do not brake suddenly and do not speed up to stay ahead of it; accelerating keeps you in its path for longer. You may cross a continuous line or enter a normally restricted area if that is what clearing the path requires.</p>
+      <p>KEEP CLEAR markings outside hospitals and fire stations exist to hold that exit path open. Do not stop on them for any reason.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>Failing to give way to an emergency vehicle is a specific offence under Section 194E of the Motor Vehicles Act, carrying a ₹10,000 fine. Several metros run camera-based enforcement on ambulance corridors. On a divided road, move left; on an undivided road, move left and stop rather than trying to find a gap.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-info">REV</div></div>
+    <div class="rule-body">
+      <h3>Reversing</h3>
+      <p>A reversing vehicle has no priority over anything. Check your surroundings, reverse only when it is safe, give way to all traffic and pedestrians, and once clear, complete the manoeuvre promptly rather than sitting half-out of a driveway.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="lane">
+
+<!-- ============ 18 ============ -->
+<section id="s18">
+  <div class="sec-head"><span class="sec-num">18</span><h2 class="sec-title">Licensing, demerits and impoundment</h2></div>
+  <p class="sec-intro">The consequences that sit behind the rules. Learner and provisional holders face tighter thresholds than fully licensed drivers for the same offences.</p>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-num">4</div></div>
+    <div class="rule-body">
+      <h3>Demerit points on a learner or provisional licence</h3>
+      <p>The threshold is four points, not the twelve that applies to a full licence. Accruing five or more points in any 12-month period triggers a <strong>three-month suspension</strong>.</p>
+      <p>The alternative is electing a <strong>12-month extended demerit point period</strong> instead of the suspension — but committing any further offence during it results in double the original suspension.</p>
+      <p class="why"><b>Why</b>The lower threshold reflects crash risk in the first years of driving. The extended-period option trades a short certain penalty for a long conditional one — worth taking only if you are confident of a clean year.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-reg">!</div></div>
+    <div class="rule-body">
+      <h3>Grounds for vehicle impoundment</h3>
+      <ul class="check no">
+        <li>Drink driving with a BAC of 0.10 or greater</li>
+        <li>Dangerous or careless driving, including street racing</li>
+        <li>Unlicensed driving, disqualified driving, or breaching an alcohol interlock condition</li>
+        <li>Hooning offences — burnouts, excessive noise, excessive smoke</li>
+      </ul>
+      <p>Impoundment periods escalate with repeat offences, and can extend to forfeiture. Towing and storage costs fall on the registered owner regardless of who was driving.</p>
+      <div class="ind">
+        <b>India</b>
+        <p>India does not yet operate a uniform national demerit-point system, though the Motor Vehicles (Amendment) Act 2019 provides for one to be notified and several states have moved toward it. Licence suspension and disqualification powers exist under the Act, and vehicles can be seized for driving without a licence, without registration, or in a dangerous condition. Enforcement in metros is largely through e-challan systems linked to the registration number, with accumulated unpaid challans blocking fitness and insurance renewal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="lane solid">
+
+<!-- ============ 19 ============ -->
+<section id="s19">
+  <div class="sec-head"><span class="sec-num">19</span><h2 class="sec-title">Metro-city overlay</h2></div>
+  <p class="sec-intro">Conditions that have no Australian equivalent and change how the rules above are applied in Delhi, Mumbai, Bengaluru, Chennai, Hyderabad, Kolkata and Pune.</p>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-warn"><span>▲</span></div></div>
+    <div class="rule-body">
+      <h3>Free left turn is not universal</h3>
+      <p>Turning left on a red signal is permitted at some Indian intersections and prohibited at others, and several cities have withdrawn it entirely at signalised junctions. Look for a FREE LEFT sign or a dedicated slip lane. Where neither exists, treat red as red.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-warn"><span>▲</span></div></div>
+    <div class="rule-body">
+      <h3>Mixed traffic and filtering</h3>
+      <p>Two-wheelers, autorickshaws, cycles, handcarts and pedestrians share the carriageway with cars and buses at very different speeds. Two-wheelers will filter down both sides of your vehicle at a signal. Before any lateral movement, however small, check the mirror and the blind spot on that side — a shoulder check is not optional in this environment.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-reg">NO</div></div>
+    <div class="rule-body">
+      <h3>Restricted hours and restricted vehicles</h3>
+      <p>Most metros impose no-entry hours for goods vehicles on arterial roads, silence zones near hospitals and schools where the horn is prohibited, and vehicle-class bans on specific corridors — several sea links, coastal roads and expressways exclude two-wheelers and three-wheelers entirely. Delhi additionally operates age-based bans on older diesel and petrol vehicles. Check the corridor before you use it.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-info">DOC</div></div>
+    <div class="rule-body">
+      <h3>Carry, or hold digitally</h3>
+      <ul class="check">
+        <li>Driving licence</li>
+        <li>Registration certificate</li>
+        <li>Valid third-party insurance</li>
+        <li>Pollution Under Control certificate</li>
+        <li>Fitness and permit documents for commercial vehicles</li>
+      </ul>
+      <p>Digital copies held in DigiLocker or mParivahan are accepted in place of physical documents.</p>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="plate"><div class="sign s-reg">!</div></div>
+    <div class="rule-body">
+      <h3>Non-negotiables</h3>
+      <ul class="check no">
+        <li>Helmet for rider and pillion — ISI-marked, strap fastened</li>
+        <li>Seatbelt for every occupant, front and rear</li>
+        <li>No mobile phone in the hand while driving</li>
+        <li>No alcohol above the prescribed limit — and none at all if you are a learner or a commercial driver</li>
+        <li>No driving under the legal age, licence or not</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="lane">
+
+<!-- ============ 20 ============ -->
+<section id="s20">
+  <div class="sec-head"><span class="sec-num">20</span><h2 class="sec-title">Penalty reference</h2></div>
+  <p class="sec-intro">Central figures under the Motor Vehicles (Amendment) Act 2019. States notify their own amounts and several have set lower ones — treat these as an order of magnitude, not a quotation. Repeat offences generally attract higher penalties and licence action.</p>
+
+  <table class="tbl">
+    <tr><th>Offence</th><th>Section</th><th>Penalty</th></tr>
+    <tr><td>Driving without a licence</td><td>181</td><td class="amt">₹5,000</td></tr>
+    <tr><td>Driving without insurance</td><td>196</td><td class="amt">₹2,000</td></tr>
+    <tr><td>Over-speeding — light motor vehicle</td><td>183</td><td class="amt">₹1,000</td></tr>
+    <tr><td>Over-speeding — medium or heavy vehicle</td><td>183</td><td class="amt">₹2,000</td></tr>
+    <tr><td>Dangerous driving, including mobile phone use</td><td>184</td><td class="amt">₹5,000</td></tr>
+    <tr><td>Drink driving</td><td>185</td><td class="amt">₹10,000</td></tr>
+    <tr><td>Racing or speed trials</td><td>189</td><td class="amt">₹5,000</td></tr>
+    <tr><td>Riding without a helmet</td><td>194D</td><td class="amt">₹1,000 + 3-month licence suspension</td></tr>
+    <tr><td>Not wearing a seatbelt</td><td>194B</td><td class="amt">₹1,000</td></tr>
+    <tr><td>Overloading a two-wheeler</td><td>194C</td><td class="amt">₹2,000 + 3-month licence suspension</td></tr>
+    <tr><td>Not giving way to an emergency vehicle</td><td>194E</td><td class="amt">₹10,000</td></tr>
+    <tr><td>Offence by a juvenile</td><td>199A</td><td class="amt">₹25,000, guardian liable, registration cancelled</td></tr>
+  </table>
+</section>
+
+<hr class="lane solid">
+
+<!-- ============ 21 ============ -->
+<section id="s21">
+  <div class="sec-head"><span class="sec-num">21</span><h2 class="sec-title">One-page recap</h2></div>
+
+  <div class="ladder">
+    <div class="rung"><div class="pri">→</div><div class="txt"><strong>Emergency vehicle with lights or siren</strong><span>Priority over everything, including your green.</span></div></div>
+    <div class="rung"><div class="pri">→</div><div class="txt"><strong>Terminating road yields to the continuing road</strong><span>T-junctions, always, regardless of what the other vehicle is doing.</span></div></div>
+    <div class="rung"><div class="pri">→</div><div class="txt"><strong>Turning right yields to oncoming going straight</strong><span>You created the conflict; you resolve it.</span></div></div>
+    <div class="rung"><div class="pri">→</div><div class="txt"><strong>Turning yields to pedestrians on the road you enter</strong><span>Left or right, marked crossing or not.</span></div></div>
+    <div class="rung"><div class="pri">→</div><div class="txt"><strong>Roundabout: give way to traffic already circulating</strong><span>And signal left before your exit, every time.</span></div></div>
+    <div class="rung"><div class="pri">→</div><div class="txt"><strong>Entering a road yields to traffic already on it</strong><span>Merging, reversing, leaving a driveway, leaving a kerb.</span></div></div>
+    <div class="rung"><div class="pri">→</div><div class="txt"><strong>Two seconds minimum, four when conditions are poor</strong><span>The gap will get filled. Rebuild it.</span></div></div>
+    <div class="rung"><div class="pri">→</div><div class="txt"><strong>The posted limit is a ceiling with no exceptions</strong><span>Not for overtaking, not for roadworks with no workers visible.</span></div></div>
+    <div class="rung"><div class="pri">→</div><div class="txt"><strong>Never enter a space you cannot clear</strong><span>Intersections, yellow boxes, level crossings.</span></div></div>
+    <div class="rung"><div class="pri">→</div><div class="txt"><strong>Cyclists: 1 m under 60 km/h, 1.5 m above</strong><span>Cross the centre line to get it, or wait. Two abreast is legal.</span></div></div>
+    <div class="rung"><div class="pri">→</div><div class="txt"><strong>Overtake a motorcycle like a car, not like a bicycle</strong><span>Full lane change. It is entitled to the whole lane.</span></div></div>
+    <div class="rung"><div class="pri">→</div><div class="txt"><strong>Bicycle lane: 50 m, and never to overtake</strong><span>Entering, leaving, parking, dropping off, turning. That is the list.</span></div></div>
+    <div class="rung"><div class="pri">→</div><div class="txt"><strong>Emergency vehicle behind you: move left, don't accelerate</strong><span>Speeding up keeps you in its path.</span></div></div>
+    <div class="rung"><div class="pri">→</div><div class="txt"><strong>Flashing red at a level crossing means stop</strong><span>Whatever the gates are doing. Wait for both signals.</span></div></div>
+  </div>
+</section>
+
+<hr class="lane">
+
+<footer>
+  <p><strong>Using and sharing this.</strong> Written for drivers moving between left-hand-traffic systems and for anyone who wants the reasoning behind the rule rather than just the rule. Share it freely.</p>
+  <p>Verify anything that matters against your state RTO handbook and the Motor Vehicles Act as amended. Penalty amounts, speed limits and city-specific restrictions change by notification and vary between states. Where this document and a sign in front of you disagree, the sign wins.</p>
+</footer>
+
+</div>
+</body>
+</html>
